@@ -61,7 +61,7 @@ pip install pandas numpy matplotlib seaborn scipy scikit-learn statsmodels sqlit
    - `04_data_analysis_q2.ipynb` - Weather and temperature effects
 
 ## Key Findings
-Visit our [project website](https://lse-ds105.github.io/group-project-ds105a-2025-any-ideas/) for detailed findings and visualizations.
+Visit our [project website](https://wong1han.github.io/ds105a-2025-f1-race-performance-analysis/) for detailed findings and visualizations.
 
 ## Notes
 - No API keys or authentication required
