@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team - Any Ideas F1 Project</title>
+    <style>
+
+        /* Regular weight (400) */
+        @font-face {
+            font-family: 'Formula1';
+            src: url('fonts/normal_400.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Bold weight (700) */
+        @font-face {
+            font-family: 'Formula1';
+            src: url('fonts/normal_700.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Black/Heavy weight (900) - Wide variant */
+        @font-face {
+            font-family: 'Formula1';
+            src: url('fonts/normal_900_wide.woff2') format('woff2');
+            font-weight: 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Wide variant (400 weight) */
+        @font-face {
+            font-family: 'Formula1-Wide';
+            src: url('fonts/normal_400_wide.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Digits variant for numbers */
+        @font-face {
+            font-family: 'Formula1-Digits';
+            src: url('fonts/normal_400_digits.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Italic */
+        @font-face {
+            font-family: 'Formula1';
+            src: url('fonts/italic.woff2') format('woff2');
+            font-weight: 400;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Formula1', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-weight: 400;
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #ED1131;
+            z-index: 1000;
+            padding: 0;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            height: 70px;
+        }
+        
+        .nav-logo {
+            font-family: 'Formula1-Wide', 'Formula1', sans-serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #ED1131;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-decoration: none;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0;
+            align-items: center;
+        }
+        
+        .nav-item {
+            position: relative;
+        }
+        
+        .nav-link {
+            font-family: 'Formula1', sans-serif;
+            font-weight: 700;
+            display: block;
+            padding: 25px 25px;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: #ED1131;
+        }
+        
+        .nav-link.active {
+            color: #ED1131;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: #ED1131;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 70%;
+        }
+        
+        /* Dropdown Menu */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(20, 20, 20, 0.98);
+            min-width: 280px;
+            box-shadow: 0 8px 30px rgba(237, 17, 49, 0.3);
+            border: 1px solid #ED1131;
+            border-top: none;
+            z-index: 1;
+        }
+        
+        .nav-item:hover .dropdown-content {
+            display: block;
+        }
+        
+        .dropdown-content a {
+            font-family: 'Formula1', sans-serif;
+            font-weight: 700;
+            display: block;
+            padding: 15px 25px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+        
+        .dropdown-content a:hover {
+            background: rgba(237, 17, 49, 0.2);
+            color: #ED1131;
+            padding-left: 30px;
+        }
+        
+        /* Main Content */
+        main {
+            margin-top: 0;
+        }
+        
+        /* Section Styles */
+        .content-section {
+            padding: 120px 40px 100px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: 'Formula1-Wide', 'Formula1', sans-serif;
+            text-align: center;
+            font-size: 2.8em;
+            color: #ED1131;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(237, 17, 49, 0.5);
+        }
+        
+        .section-subtitle {
+            font-family: 'Formula1', sans-serif;
+            text-align: center;
+            font-size: 1.2em;
+            color: #00D7B6;
+            margin-bottom: 60px;
+            letter-spacing: 2px;
+            font-weight: 400;
+        }
+        
+        /* Question Cards */
+        .cards-grid {
+            display: grid;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .question-card {
+            background: rgba(20, 20, 20, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .card-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+            filter: blur(60px);
+        }
+        
+        .card-inner {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .card-top-accent {
+            height: 4px;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+        
+        .card-content {
+            padding: 35px;
+        }
+        
+        .card-layout {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+        
+        .number-badge {
+            font-family: 'Formula1-Digits', 'Formula1', sans-serif;
+            font-size: 2.5em;
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.4s ease;
+        }
+        
+        .card-body {
+            flex: 1;
+        }
+        
+        .card-title {
+            font-family: 'Formula1', sans-serif;
+            font-size: 1.4em;
+            color: #00D7B6;
+            margin-bottom: 15px;
+            font-weight: 700;
+            transition: color 0.3s ease;
+            line-height: 1.4;
+            letter-spacing: 1px;
+        }
+        
+        .card-question {
+            font-family: 'Formula1', sans-serif;
+            font-size: 1em;
+            color: #cccccc;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+        
+        .card-bottom-accent {
+            height: 3px;
+            background: transparent;
+            transition: background 0.4s ease;
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, rgba(5, 5, 5, 0.9) 0%, rgba(26, 10, 15, 0.9) 100%);
+            border-top: 3px solid #ED1131;
+            padding: 30px 40px;
+            text-align: center;
+        }
+        
+        .footer-text {
+            font-family: 'Formula1', sans-serif;
+            color: #cccccc;
+            font-size: 0.95em;
+            letter-spacing: 1px;
+            font-weight: 400;
+        }
+        
+        .footer-highlight {
+            color: #00D7B6;
+            font-weight: 600;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .hero-title {
+                font-size: 2.5em;
+                letter-spacing: 6px;
+            }
+            
+            .section-title {
+                font-size: 2em;
+                letter-spacing: 4px;
+            }
+            
+            .card-layout {
+                flex-direction: column;
+            }
+            
+            .nav-logo {
+                letter-spacing: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">ANY IDEAS</a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="process.html" class="nav-link">Our Process</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Findings</a>
+                    <div class="dropdown-content">
+                         <a href="findings1.html">Tyre Compound Performance Analysis</a>
+                        <a href="findings2.html">Predictive Modeling of Pit Stop Windows</a>
+                        <a href="findings3.html">Weather Impact on Race Performance</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="data-sources.html" class="nav-link">Data Sources</a>
+                </li>
+                <li class="nav-item">
+                    <a href="team.html" class="nav-link active">Our Team</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Team Section -->
+        <section class="content-section">
+            <h2 class="section-title">Our Team</h2>
+            <p class="section-subtitle">Three researchers, three research questions</p>
+            
+            <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <!-- Team Member 1 -->
+                <div class="question-card" data-color="0, 215, 182">
+                    <div class="card-glow" style="background-color: rgb(0, 215, 182);"></div>
+                    
+                    <div class="card-inner">
+                        <div class="card-top-accent" style="background: linear-gradient(90deg, rgb(0, 215, 182) 0%, transparent 100%);"></div>
+                        
+                        <div class="card-content" style="text-align: center;">
+                            <div style="width: 120px; height: 120px; margin: 0 auto 20px; border-radius: 50%; overflow: hidden; border: 4px solid rgb(0, 215, 182); background: #262626;">
+                                <img src="https://pbs.twimg.com/media/G7awIQHWIAAdRq8?format=jpg&name=large" alt="Yihan Wang" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            
+                            <h3 class="card-title" style="font-size: 1.5em; margin-bottom: 10px;">YIHAN WANG</h3>
+                            <p class="card-question" style="margin-bottom: 15px; font-weight: 600; color: #00D7B6;">Research Focus</p>
+                            <p class="card-question">Tire Compound Performance Analysis - Studying degradation rates across different conditions</p>
+                        </div>
+                        
+                        <div class="card-bottom-accent"></div>
+                    </div>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="question-card" data-color="237, 17, 49">
+                    <div class="card-glow" style="background-color: rgb(237, 17, 49);"></div>
+                    
+                    <div class="card-inner">
+                        <div class="card-top-accent" style="background: linear-gradient(90deg, rgb(237, 17, 49) 0%, transparent 100%);"></div>
+                        
+                        <div class="card-content" style="text-align: center;">
+                            <div style="width: 120px; height: 120px; margin: 0 auto 20px; border-radius: 50%; overflow: hidden; border: 4px solid rgb(237, 17, 49); background: #262626;">
+                                <img src="https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2024%2F09%2F21140143%2Foscar-piastri-mclaren-mcl38-f1-2024-singapore-grand-prix-marina-bay-1320x742.jpg" alt="Poppy Elliot" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            
+                            <h3 class="card-title" style="font-size: 1.5em; margin-bottom: 10px;">POPPY ELLIOT</h3>
+                            <p class="card-question" style="margin-bottom: 15px; font-weight: 600; color: #ED1131;">Research Focus</p>
+                            <p class="card-question">Predictive Modeling of Pit Stop Windows - Analyzing optimal timing for tire strategy decisions</p>
+                        </div>
+                        
+                        <div class="card-bottom-accent"></div>
+                    </div>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="question-card" data-color="244, 118, 0">
+                    <div class="card-glow" style="background-color: rgb(244, 118, 0);"></div>
+                    
+                    <div class="card-inner">
+                        <div class="card-top-accent" style="background: linear-gradient(90deg, rgb(244, 118, 0) 0%, transparent 100%);"></div>
+                        
+                        <div class="card-content" style="text-align: center;">
+                            <div style="width: 120px; height: 120px; margin: 0 auto 20px; border-radius: 50%; overflow: hidden; border: 4px solid rgb(244, 118, 0); background: #262626;">
+                                <img src="https://www.vladimirrys.com/wp-content/uploads/2022/11/VR_190426_AZEGP332201.jpg" alt="Zain Ahmed" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            
+                            <h3 class="card-title" style="font-size: 1.5em; margin-bottom: 10px;">ZAIN AHMED</h3>
+                            <p class="card-question" style="margin-bottom: 15px; font-weight: 600; color: rgb(244, 118, 0);">Research Focus</p>
+                            <p class="card-question">Weather Impact on Race Strategy - Investigating how environmental factors affect performance</p>
+                        </div>
+                        
+                        <div class="card-bottom-accent"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <p class="footer-text">
+                Any Ideas - F1 Analysis © 2025 | 
+                <span class="footer-highlight">Powered by OpenF1 API</span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Interactive card functionality
+        document.querySelectorAll('.question-card').forEach(function(card) {
+            var colorRGB = card.getAttribute('data-color');
+            var glowEffect = card.querySelector('.card-glow');
+            var accentBar = card.querySelector('.card-top-accent');
+            var numberBadge = card.querySelector('.number-badge');
+            var titleText = card.querySelector('.card-title');
+            var bottomAccent = card.querySelector('.card-bottom-accent');
+            
+            card.addEventListener('mouseenter', function() {
+                glowEffect.style.opacity = '0.3';
+                accentBar.style.width = '100%';
+                if (numberBadge) {
+                    numberBadge.style.background = 'rgb(' + colorRGB + ')';
+                    numberBadge.style.transform = 'scale(1.1) rotate(-5deg)';
+                }
+                titleText.style.color = 'rgb(' + colorRGB + ')';
+                bottomAccent.style.background = 'linear-gradient(90deg, transparent 0%, rgb(' + colorRGB + ') 100%)';
+                card.style.transform = 'translateX(8px)';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                glowEffect.style.opacity = '0';
+                accentBar.style.width = '0%';
+                if (numberBadge) {
+                    numberBadge.style.background = 'rgba(255,255,255,0.05)';
+                    numberBadge.style.transform = 'scale(1) rotate(0deg)';
+                }
+                titleText.style.color = '#00D7B6';
+                bottomAccent.style.background = 'transparent';
+                card.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pit Stop Strategy - Any Ideas F1 Project</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Formula 1 Official Fonts */
+        
+        /* Regular weight (400) */
+        @font-face {
+            font-family: 'Formula1';
+            src: url('fonts/normal_400.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Bold weight (700) */
+        @font-face {
+            font-family: 'Formula1';
+            src: url('fonts/normal_700.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Black/Heavy weight (900) - Wide variant */
+        @font-face {
+            font-family: 'Formula1';
+            src: url('fonts/normal_900_wide.woff2') format('woff2');
+            font-weight: 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Wide variant (400 weight) */
+        @font-face {
+            font-family: 'Formula1-Wide';
+            src: url('fonts/normal_400_wide.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Digits variant for numbers */
+        @font-face {
+            font-family: 'Formula1-Digits';
+            src: url('fonts/normal_400_digits.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Italic */
+        @font-face {
+            font-family: 'Formula1';
+            src: url('fonts/italic.woff2') format('woff2');
+            font-weight: 400;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Formula1', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-weight: 400;
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #ED1131;
+            z-index: 1000;
+            padding: 0;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            height: 70px;
+        }
+        
+        .nav-logo {
+            font-family: 'Formula1-Wide', 'Formula1', sans-serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #ED1131;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-decoration: none;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0;
+            align-items: center;
+        }
+        
+        .nav-item {
+            position: relative;
+        }
+        
+        .nav-link {
+            font-family: 'Formula1', sans-serif;
+            font-weight: 700;
+            display: block;
+            padding: 25px 25px;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: #ED1131;
+        }
+        
+        .nav-link.active {
+            color: #ED1131;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: #ED1131;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 70%;
+        }
+        
+        /* Dropdown Menu */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(20, 20, 20, 0.98);
+            min-width: 280px;
+            box-shadow: 0 8px 30px rgba(237, 17, 49, 0.3);
+            border: 1px solid #ED1131;
+            border-top: none;
+            z-index: 1;
+        }
+        
+        .nav-item:hover .dropdown-content {
+            display: block;
+        }
+        
+        .dropdown-content a {
+            font-family: 'Formula1', sans-serif;
+            font-weight: 700;
+            display: block;
+            padding: 15px 25px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+        
+        .dropdown-content a:hover {
+            background: rgba(237, 17, 49, 0.2);
+            color: #ED1131;
+            padding-left: 30px;
+        }
+        
+        /* Main Content */
+        main {
+            margin-top: 0;
+            padding-top: 100px;
+        }
+        
+        /* Section Styles */
+        .content-section {
+            padding: 80px 40px 60px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: 'Formula1-Wide', 'Formula1', sans-serif;
+            text-align: center;
+            font-size: 2.8em;
+            color: #ED1131;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(237, 17, 49, 0.5);
+        }
+        
+        .section-subtitle {
+            font-family: 'Formula1', sans-serif;
+            text-align: center;
+            font-size: 1.2em;
+            color: #00D7B6;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            font-weight: 400;
+        }
+
+        /* Research Question Box */
+        .research-question {
+            background: linear-gradient(135deg, rgba(237, 17, 49, 0.1) 0%, rgba(0, 215, 182, 0.1) 100%);
+            border: 2px solid #ED1131;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .research-question::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ED1131, #00D7B6);
+        }
+
+        .research-question h3 {
+            font-family: 'Formula1', sans-serif;
+            color: #00D7B6;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .research-question p {
+            font-family: 'Formula1', sans-serif;
+            color: #cccccc;
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .scope-text {
+            color: #F47600;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        /* Introduction Section */
+        .intro-section {
+            background: rgba(20, 20, 20, 0.6);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 60px;
+            border-left: 4px solid #00D7B6;
+        }
+
+        .intro-section h3 {
+            font-family: 'Formula1', sans-serif;
+            color: #00D7B6;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .intro-section p {
+            font-family: 'Formula1', sans-serif;
+            color: #cccccc;
+            font-size: 1.05em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        /* Methodology Section */
+        .methodology-section {
+            background: rgba(20, 20, 20, 0.6);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 60px;
+            border-left: 4px solid #F47600;
+        }
+
+        .methodology-section h3 {
+            font-family: 'Formula1', sans-serif;
+            color: #F47600;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .methodology-section p {
+            font-family: 'Formula1', sans-serif;
+            color: #cccccc;
+            font-size: 1.05em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        /* Visualization Container - Alternating Layout */
+        .viz-container {
+            margin-bottom: 80px;
+        }
+
+        .viz-row {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .viz-row.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .viz-image {
+            flex: 1;
+            background: rgba(20, 20, 20, 0.6);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid rgba(237, 17, 49, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .viz-image:hover {
+            border-color: #ED1131;
+            box-shadow: 0 10px 40px rgba(237, 17, 49, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .viz-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .viz-text {
+            flex: 1;
+        }
+
+        .viz-title {
+            font-family: 'Formula1', sans-serif;
+            color: #ED1131;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .viz-takeaway {
+            font-family: 'Formula1', sans-serif;
+            color: #00D7B6;
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(0, 215, 182, 0.1);
+            border-left: 4px solid #00D7B6;
+            border-radius: 8px;
+        }
+
+        .viz-description {
+            font-family: 'Formula1', sans-serif;
+            color: #cccccc;
+            font-size: 1.05em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        /* Reference Section */
+        .reference-section {
+            background: rgba(20, 20, 20, 0.4);
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 60px;
+            border-top: 2px solid #ED1131;
+        }
+
+        .reference-section h3 {
+            font-family: 'Formula1', sans-serif;
+            color: #ED1131;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .reference-section p {
+            font-family: 'Formula1', sans-serif;
+            color: #999;
+            font-size: 0.95em;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, rgba(5, 5, 5, 0.9) 0%, rgba(26, 10, 15, 0.9) 100%);
+            border-top: 3px solid #ED1131;
+            padding: 30px 40px;
+            text-align: center;
+        }
+        
+        .footer-text {
+            font-family: 'Formula1', sans-serif;
+            color: #cccccc;
+            font-size: 0.95em;
+            letter-spacing: 1px;
+            font-weight: 400;
+        }
+        
+        .footer-highlight {
+            color: #00D7B6;
+            font-weight: 600;
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 2em;
+                letter-spacing: 4px;
+            }
+
+            .viz-row,
+            .viz-row.reverse {
+                flex-direction: column;
+            }
+
+            .research-question,
+            .intro-section,
+            .methodology-section {
+                padding: 30px;
+            }
+            
+            .nav-logo {
+                letter-spacing: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Any Ideas</a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="process.html" class="nav-link">Our Process</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">Findings</a>
+                    <div class="dropdown-content">
+                        <a href="findings1.html">Tyre Compound Performance Analysis</a>
+                        <a href="findings2.html">Pit Stop Strategy and Race Performance</a>
+                        <a href="findings3.html">Weather Impact on Race Performance</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="data-sources.html" class="nav-link">Data Sources</a>
+                </li>
+                <li class="nav-item">
+                    <a href="team.html" class="nav-link">Our Team</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Findings Section -->
+        <section class="content-section">
+            <h2 class="section-title">Pit Stop Strategy and Performance</h2>
+            <p class="section-subtitle">Research Question 2: Optimal Timing for Race Stops</p>
+            
+            <!-- Research Question -->
+            <div class="research-question">
+                <h3>Research Question:</h3>
+                <p><strong>How does the timing of pit stops during a race affect overall race performance and final positions?</strong></p>
+                <p class="scope-text">Scope: Analysis examines pit stop timing across race distance, safety car influences, and team performance consistency to identify optimal strategic windows.</p>
+            </div>
+
+            <!-- Introduction -->
+            <div class="intro-section">
+                <h3>Introduction</h3>
+                <p>
+                    Pit stop strategy represents one of the most critical tactical decisions in Formula 1 racing. While tyre changes are mandatory, the timing of these stops can dramatically influence race outcomes through its impact on track position, tyre advantage windows, and the ability to capitalize on safety car periods. This analysis examines pit stop data from the 2025 F1 season to quantify how pit stop timing affects race performance, revealing patterns in team execution and strategic decision-making.
+                </p>
+            </div>
+
+            <!-- Methodology -->
+            <div class="methodology-section">
+                <h3>Methodology</h3>
+                <p>
+                    Data from pit stops, race control events, and position tracking across the 2025 F1 season were analyzed using regression analysis to quantify timing effects on pit duration and race performance.
+                </p>
+                
+                <h4 style="color: #00D7B6; margin-top: 25px; margin-bottom: 15px; font-size: 1.3em;">Key Analytical Approaches:</h4>
+                <ul style="line-height: 1.8; color: #ccc; font-size: 1.05em;">
+                    <li><strong>Data Integration:</strong> Merged pit stop records with race control events and position data using session and driver identifiers</li>
+                    <li><strong>Outlier Removal:</strong> Applied IQR-based filtering to remove extremely long stops caused by technical issues or penalties</li>
+                    <li><strong>Safety Car Detection:</strong> Identified pit stops occurring during safety car periods through race control event matching</li>
+                    <li><strong>Timing Categorization:</strong> Classified stops into Early (laps 1-15), Mid (laps 16-35), and Late (lap 36+) categories</li>
+                    <li><strong>Control Variables:</strong> Accounted for safety car periods as confounding factors in regression analysis</li>
+                    <li><strong>Statistical Method:</strong> OLS regression to estimate marginal effects of lap number and race conditions on pit duration</li>
+                </ul>
+            </div>
+
+            <!-- Visualizations Section -->
+            <div class="viz-container">
+                <h3 style="font-family: 'Formula1', sans-serif; text-align: center; font-size: 2em; color: #00D7B6; margin-bottom: 60px; font-weight: 700; letter-spacing: 2px;">KEY FINDINGS</h3>
+
+                <!-- Visualization 1: Pit Timing Analysis -->
+                <div class="viz-row">
+                    <div class="viz-image">
+                        <img src="visualisations/pit_timing_analysis.png" alt="Pit Timing Analysis">
+                    </div>
+                    <div class="viz-text">
+                        <h4 class="viz-title">1. Pit Stop Timing Across Race Distance</h4>
+                        <div class="viz-takeaway">
+                            Mid-Race Pit Stops Dominate F1 Strategy, But Safety Cars Create Strategic Opportunities
+                        </div>
+                        <p class="viz-description">
+                            The left panel shows pit stop duration varies systematically across race distance, with separate trends for early (blue), mid-race (red), and late (green) pit windows. Early stops tend to be slightly faster as pit crews are fresh and pit lane traffic is minimal. The overall effect shows a modest relationship between lap number and pit duration.
+                        </p>
+                        <p class="viz-description">
+                            The right panel reveals that safety car periods significantly influence pit stop behavior. Teams exploit these windows to pit with minimal time loss, as the field bunches up and race pace is controlled. This strategic opportunism explains why pit duration distributions differ between normal racing and safety car conditions.
+                        </p>
+                        <p class="viz-description">
+                            Regression analysis controlling for safety car periods shows that both lap number and race conditions independently affect pit stop execution, with safety car windows providing measurable strategic advantages.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Visualization 2: Pit Timing Distribution -->
+                <div class="viz-row reverse">
+                    <div class="viz-image">
+                        <img src="visualisations/pit_timing_distribution.png" alt="Pit Timing Distribution">
+                    </div>
+                    <div class="viz-text">
+                        <h4 class="viz-title">2. Distribution of Pit Stop Strategies</h4>
+                        <div class="viz-takeaway">
+                            Mid-Race Windows (Laps 16-35) Account for the Majority of Strategic Pit Stops
+                        </div>
+                        <p class="viz-description">
+                            The distribution shows that mid-race pit stops dominate F1 strategy, representing the largest proportion of all stops. This timing window reflects the balance between tyre degradation and track position - teams wait long enough to minimize the number of stops required, but not so long that tyre performance drops critically.
+                        </p>
+                        <p class="viz-description">
+                            Early stops (laps 1-15) are less common and typically indicate either tyre damage, setup changes, or aggressive undercut attempts. Late stops (lap 36+) suggest teams extending stints to the maximum or responding to changing race circumstances.
+                        </p>
+                        <p class="viz-description">
+                            This pattern demonstrates the convergence of F1 teams toward optimal strategic windows based on tyre degradation profiles and race distance calculations.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Visualization 3: Team Performance -->
+                <div class="viz-row">
+                    <div class="viz-image">
+                        <img src="visualisations/team_pit_performance.png" alt="Team Pit Performance">
+                    </div>
+                    <div class="viz-text">
+                        <h4 class="viz-title">3. Team Pit Stop Performance Comparison</h4>
+                        <div class="viz-takeaway">
+                            Top Teams Demonstrate Both Speed and Consistency in Pit Execution
+                        </div>
+                        <p class="viz-description">
+                            The horizontal bar chart reveals significant variation in team pit stop performance, with leading teams consistently achieving faster average stop times. The error bars showing standard deviation indicate that elite teams also maintain tighter consistency, suggesting superior crew training and equipment.
+                        </p>
+                        <p class="viz-description">
+                            Teams at the top of the chart combine fast mean times with low variance, demonstrating reliable execution under race pressure. In contrast, teams with larger error bars show more variability, potentially indicating inconsistent crew performance or strategic execution challenges.
+                        </p>
+                        <p class="viz-description">
+                            This analysis highlights how pit stop performance extends beyond raw speed - consistency matters enormously when races are decided by fractions of seconds. Teams that can reliably execute fast stops gain cumulative advantages across a season.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Visualization 4: Density Analysis -->
+                <div class="viz-row reverse">
+                    <div class="viz-image">
+                        <img src="visualisations/pit_density_hexbin.png" alt="Pit Stop Density">
+                    </div>
+                    <div class="viz-text">
+                        <h4 class="viz-title">4. Pit Stop Density Across Race Distance</h4>
+                        <div class="viz-takeaway">
+                            Strategic Windows Cluster Around Predictable Race Phases
+                        </div>
+                        <p class="viz-description">
+                            The hexbin density plot reveals where pit stops cluster across race distance and duration. The color gradient shows concentration patterns, with darker regions indicating more frequent pit stop combinations. The overall trend line demonstrates the modest relationship between lap number and pit duration identified in regression analysis.
+                        </p>
+                        <p class="viz-description">
+                            Dense clustering around the mid-race window (laps 20-30) confirms this as the primary strategic pit stop phase. The spread of the distribution reflects different strategic approaches - some teams favor earlier stops for track position, while others extend stints to maximize tyre life.
+                        </p>
+                        <p class="viz-description">
+                            This visualization effectively handles the large dataset (hundreds of pit stops) by showing density rather than individual points, revealing patterns that would be obscured by simple scatter plots.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <p class="footer-text">
+                Any Ideas - F1 Analysis © 2025 | 
+                <span class="footer-highlight">Powered by OpenF1 API</span>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

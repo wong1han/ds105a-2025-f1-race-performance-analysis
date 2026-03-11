@@ -1,0 +1,4 @@
+compound,degradation_mean,degradation_std,degradation_count,degradation_min,degradation_max,track_temperature_mean
+HARD,0.0457,0.0484,8010,-0.0975,0.3868,32.4932
+MEDIUM,0.0757,0.0809,8710,-0.0989,0.392,34.3771
+SOFT,0.0835,0.0672,2269,-0.0626,0.3832,40.6215

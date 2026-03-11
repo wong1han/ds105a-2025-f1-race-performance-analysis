@@ -1,0 +1,11 @@
+team_name,degradation_mean,degradation_std,degradation_count,cv
+Ferrari,0.0756,0.0678,1909,0.8968
+Racing Bulls,0.0648,0.0601,1977,0.9275
+Alpine,0.073,0.0737,1847,1.0096
+Red Bull Racing,0.065,0.0692,1882,1.0646
+McLaren,0.0615,0.0664,2009,1.0797
+Kick Sauber,0.0698,0.0761,1865,1.0903
+Williams,0.0644,0.0739,1692,1.1475
+Mercedes,0.0566,0.0659,2004,1.1643
+Aston Martin,0.0556,0.0677,1754,1.2176
+Haas F1 Team,0.0547,0.0673,2050,1.2303

@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Impact - Any Ideas F1 Project</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Formula 1 Official Fonts */
+        
+        /* Regular weight (400) */
+        @font-face {
+            font-family: 'Formula1';
+            src: url('fonts/normal_400.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Bold weight (700) */
+        @font-face {
+            font-family: 'Formula1';
+            src: url('fonts/normal_700.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Black/Heavy weight (900) - Wide variant */
+        @font-face {
+            font-family: 'Formula1';
+            src: url('fonts/normal_900_wide.woff2') format('woff2');
+            font-weight: 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Wide variant (400 weight) */
+        @font-face {
+            font-family: 'Formula1-Wide';
+            src: url('fonts/normal_400_wide.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Digits variant for numbers */
+        @font-face {
+            font-family: 'Formula1-Digits';
+            src: url('fonts/normal_400_digits.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Italic */
+        @font-face {
+            font-family: 'Formula1';
+            src: url('fonts/italic.woff2') format('woff2');
+            font-weight: 400;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Formula1', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-weight: 400;
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #ED1131;
+            z-index: 1000;
+            padding: 0;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            height: 70px;
+        }
+        
+        .nav-logo {
+            font-family: 'Formula1-Wide', 'Formula1', sans-serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #ED1131;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-decoration: none;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0;
+            align-items: center;
+        }
+        
+        .nav-item {
+            position: relative;
+        }
+        
+        .nav-link {
+            font-family: 'Formula1', sans-serif;
+            font-weight: 700;
+            display: block;
+            padding: 25px 25px;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: #ED1131;
+        }
+        
+        .nav-link.active {
+            color: #ED1131;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: #ED1131;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 70%;
+        }
+        
+        /* Dropdown Menu */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(20, 20, 20, 0.98);
+            min-width: 280px;
+            box-shadow: 0 8px 30px rgba(237, 17, 49, 0.3);
+            border: 1px solid #ED1131;
+            border-top: none;
+            z-index: 1;
+        }
+        
+        .nav-item:hover .dropdown-content {
+            display: block;
+        }
+        
+        .dropdown-content a {
+            font-family: 'Formula1', sans-serif;
+            font-weight: 700;
+            display: block;
+            padding: 15px 25px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+        
+        .dropdown-content a:hover {
+            background: rgba(237, 17, 49, 0.2);
+            color: #ED1131;
+            padding-left: 30px;
+        }
+        
+        /* Main Content */
+        main {
+            margin-top: 0;
+            padding-top: 100px;
+        }
+        
+        /* Section Styles */
+        .content-section {
+            padding: 80px 40px 60px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: 'Formula1-Wide', 'Formula1', sans-serif;
+            text-align: center;
+            font-size: 2.8em;
+            color: #ED1131;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(237, 17, 49, 0.5);
+        }
+        
+        .section-subtitle {
+            font-family: 'Formula1', sans-serif;
+            text-align: center;
+            font-size: 1.2em;
+            color: #00D7B6;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            font-weight: 400;
+        }
+
+        /* Research Question Box */
+        .research-question {
+            background: linear-gradient(135deg, rgba(237, 17, 49, 0.1) 0%, rgba(0, 215, 182, 0.1) 100%);
+            border: 2px solid #ED1131;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .research-question::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ED1131, #00D7B6);
+        }
+
+        .research-question h3 {
+            font-family: 'Formula1', sans-serif;
+            color: #00D7B6;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .research-question p {
+            font-family: 'Formula1', sans-serif;
+            color: #cccccc;
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .scope-text {
+            color: #F47600;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        /* Introduction Section */
+        .intro-section {
+            background: rgba(20, 20, 20, 0.6);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 60px;
+            border-left: 4px solid #00D7B6;
+        }
+
+        .intro-section h3 {
+            font-family: 'Formula1', sans-serif;
+            color: #00D7B6;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .intro-section p {
+            font-family: 'Formula1', sans-serif;
+            color: #cccccc;
+            font-size: 1.05em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        /* Methodology Section */
+        .methodology-section {
+            background: rgba(20, 20, 20, 0.6);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 60px;
+            border-left: 4px solid #F47600;
+        }
+
+        .methodology-section h3 {
+            font-family: 'Formula1', sans-serif;
+            color: #F47600;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .methodology-section p {
+            font-family: 'Formula1', sans-serif;
+            color: #cccccc;
+            font-size: 1.05em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        /* Visualization Container - Alternating Layout */
+        .viz-container {
+            margin-bottom: 80px;
+        }
+
+        .viz-row {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .viz-row.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .viz-image {
+            flex: 1;
+            background: rgba(20, 20, 20, 0.6);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid rgba(237, 17, 49, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .viz-image:hover {
+            border-color: #ED1131;
+            box-shadow: 0 10px 40px rgba(237, 17, 49, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .viz-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .viz-text {
+            flex: 1;
+        }
+
+        .viz-title {
+            font-family: 'Formula1', sans-serif;
+            color: #ED1131;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .viz-takeaway {
+            font-family: 'Formula1', sans-serif;
+            color: #00D7B6;
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(0, 215, 182, 0.1);
+            border-left: 4px solid #00D7B6;
+            border-radius: 8px;
+        }
+
+        .viz-description {
+            font-family: 'Formula1', sans-serif;
+            color: #cccccc;
+            font-size: 1.05em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        /* Reference Section */
+        .reference-section {
+            background: rgba(20, 20, 20, 0.4);
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 60px;
+            border-top: 2px solid #ED1131;
+        }
+
+        .reference-section h3 {
+            font-family: 'Formula1', sans-serif;
+            color: #ED1131;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .reference-section p {
+            font-family: 'Formula1', sans-serif;
+            color: #999;
+            font-size: 0.95em;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, rgba(5, 5, 5, 0.9) 0%, rgba(26, 10, 15, 0.9) 100%);
+            border-top: 3px solid #ED1131;
+            padding: 30px 40px;
+            text-align: center;
+        }
+        
+        .footer-text {
+            font-family: 'Formula1', sans-serif;
+            color: #cccccc;
+            font-size: 0.95em;
+            letter-spacing: 1px;
+            font-weight: 400;
+        }
+        
+        .footer-highlight {
+            color: #00D7B6;
+            font-weight: 600;
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 2em;
+                letter-spacing: 4px;
+            }
+
+            .viz-row,
+            .viz-row.reverse {
+                flex-direction: column;
+            }
+
+            .research-question,
+            .intro-section,
+            .methodology-section {
+                padding: 30px;
+            }
+            
+            .nav-logo {
+                letter-spacing: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Any Ideas</a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="process.html" class="nav-link">Our Process</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">Findings</a>
+                    <div class="dropdown-content">
+                        <a href="findings1.html">Tyre Compound Performance Analysis</a>
+                        <a href="findings2.html">Pit Stop Strategy and Race Performance</a>
+                        <a href="findings3.html">Weather Impact on Race Performance</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="data-sources.html" class="nav-link">Data Sources</a>
+                </li>
+                <li class="nav-item">
+                    <a href="team.html" class="nav-link">Our Team</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Findings Section -->
+        <section class="content-section">
+            <h2 class="section-title">Weather Impact on Race Strategy</h2>
+            <p class="section-subtitle">Research Question 3: Environmental Factors and Performance</p>
+            
+            <!-- Research Question -->
+            <div class="research-question">
+                <h3>Research Question:</h3>
+                <p><strong>What is the impact of each major weather variable on lap time during a race?</strong></p>
+                <p class="scope-text">Scope: Analysis quantifies the effects of air temperature, track temperature, humidity, wind speed, and rainfall on lap performance while controlling for tyre compound. </p>
+            </div>
+
+            <!-- Introduction -->
+            <div class="intro-section">
+                <h3>Introduction</h3>
+                <p>
+                    Weather conditions from high air temperature to heavy rainfall are among the most dynamic and unpredictable variables affecting Formula 1 lap performance. Unlike controlled factors such as tyre choice or fuel load, weather can shift rapidly during a race weekend, forcing teams to adapt their strategies in real-time. This analysis examines <strong>49,108 laps from the 2025 F1 season</strong> to quantify how five key weather variables (air temperature, track temperature, humidity, wind speed, and rainfall) influence lap times, revealing which environmental factors have the greatest impact on race performance.
+                </p>
+                <div style="text-align: center; margin: 40px 0;">
+            </div>
+        </div>    
+
+            <!-- Methodology -->
+            <div class="methodology-section">
+                <h3>Methodology</h3>
+                <p>
+                    Data from <strong>49,108 race laps</strong> across the 2025 F1 season were analyzed using OLS regression to quantify weather impacts on lap performance.
+                </p>
+                
+                <h4 style="color: #00D7B6; margin-top: 25px; margin-bottom: 15px; font-size: 1.3em;">Key Analytical Approaches:</h4>
+    <ul style="line-height: 1.8; color: #ccc; font-size: 1.05em;">
+        <li><strong>Data Integration:</strong> Merged lap times with weather conditions, tyre compounds, and driver/team information using session and driver identifiers</li>
+        <li><strong>Outlier Removal:</strong> Applied IQR-based filtering to remove pit stops and anomalous laps, retaining 94% of valid racing data</li>
+        <li><strong>Control Variables:</strong> Accounted for tyre compound effects to isolate pure weather impacts</li>
+        <li><strong>Statistical Method:</strong> OLS regression to estimate marginal effects of each weather variable on lap duration</li>
+    </ul>
+</div>
+
+
+            <!-- Visualizations Section -->
+            <div class="viz-container">
+                <h3 style="font-family: 'Formula1', sans-serif; text-align: center; font-size: 2em; color: #00D7B6; margin-bottom: 60px; font-weight: 700; letter-spacing: 2px;">KEY FINDINGS</h3>
+
+                <!-- Visualization 1: Temperature Effects by Tyre Compound -->
+                <div class="viz-row">
+                    <div class="viz-image">
+                        <img src="visualisations/temperature_effects.png" alt="Analysis Chart 1" style="width: 100%; height: auto; display: block;">
+                    </div>
+                    <div class="viz-text">
+                        <h4 class="viz-title">1. Temperature Effects by Tyre Compound</h4>
+                        <div class="viz-takeaway">
+                            Lap Times Are More Sensitive to Track Temperature Than Air Temperature
+                        </div>
+                        <p class="viz-description">
+                            Air temperature has a modest positive relationship with lap time (+0.71s per 1°C), though compound-specific trends vary. This suggests thermal effects on performance interact with tyre characteristics, influencing efficiency and grip differently across compounds.
+                        </p>
+                        <p class="viz-description">
+                            In contrast, track temperature demonstrates a consistent negative relationship across all compounds (-0.71s per 1°C).Higher track temperatures consistently reduce lap times across all compounds, as warmer asphalt improves mechanical grip, enabling higher cornering speeds and later braking regardless of tyre strategy.
+                        </p>
+                        <p class="viz-description">
+                            The analysis reveals that while track temperature effects are universal and predictable, air temperature impacts vary by compound choice.
+                        </p>
+                    </div>
+                </div>
+        
+                 <!-- Visualization 2: Rainfall Effects -->
+                <div class="viz-row">
+                    <div class="viz-image">
+                        <img src="visualisations/rainfall_impact.png" alt="Analysis Chart 2" style="width: 100%; height: auto; display: block;">
+                    </div>
+                    <div class="viz-text">
+                        <h4 class="viz-title">Figure 2: Rainfall Effects on Lap Times</h4>
+                        <div class="viz-takeaway">
+                            Wet conditions significantly increase lap times compared to dry conditions
+                        </div>
+                        <p class="viz-description">
+                            The violin plot shows a clear performance penalty in wet conditions, with mean lap times increasing from 93.57s in dry conditions to 110.17s in rain, an average increase of +14.57s.
+                        </p>
+                        <p class="viz-description">
+                            The wider distribution under wet conditions also indicates greater variability in lap times, reflecting inconsistent grip levels and reduced driver confidence.
+                        </p>
+                        <p class="viz-description">
+                            This increase is primarily driven by lower tyre–track friction, longer braking distances, and cautious cornering in wet conditions, all of which limit overall performance compared to dry races.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Visualization 3: Weather Effects Summary -->
+                <div class="viz-row reverse">
+                    <div class="viz-image">
+                        <img src="visualisations/weather_effects_summary.png" alt="Analysis Chart 3" style="width: 100%; height: auto; display: block;">
+                    </div>
+                    <div class="viz-text">
+                        <h4 class="viz-title">Figure 3: Weather Effects Summary</h4>
+                        <div class="viz-takeaway">
+                            Weather Variables Affect Lap Times Unevenly in Magnitude
+                        </div>
+                        <p class="viz-description">
+                            The chart illustrates that weather variables influence lap times to very different extents. While rainfall produces a large step increase in lap time (+14.56s), other factors such as air temperature, track temperature, humidity, and wind speed have comparatively smaller but measurable effects.
+                        </p>
+                        <p class="viz-description">
+                            In particular, humidity shows a slight positive relationship with lap time, indicating marginal performance degradation even in non-rain conditions.
+                        </p>
+                        <p class="viz-description">
+                            Overall, this highlights that although extreme conditions dominate performance outcomes, secondary atmospheric variables still contribute to lap time variation.
+                        </p>
+                    </div>
+                </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <p class="footer-text">
+                Any Ideas - F1 Analysis © 2025 | 
+                <span class="footer-highlight">Powered by OpenF1 API</span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Interactive card functionality
+        document.querySelectorAll('.question-card').forEach(function(card) {
+            var colorRGB = card.getAttribute('data-color');
+            var glowEffect = card.querySelector('.card-glow');
+            var accentBar = card.querySelector('.card-top-accent');
+            var numberBadge = card.querySelector('.number-badge');
+            var titleText = card.querySelector('.card-title');
+            var bottomAccent = card.querySelector('.card-bottom-accent');
+            
+            card.addEventListener('mouseenter', function() {
+                glowEffect.style.opacity = '0.3';
+                accentBar.style.width = '100%';
+                numberBadge.style.background = 'rgb(' + colorRGB + ')';
+                numberBadge.style.transform = 'scale(1.1) rotate(-5deg)';
+                titleText.style.color = 'rgb(' + colorRGB + ')';
+                bottomAccent.style.background = 'linear-gradient(90deg, transparent 0%, rgb(' + colorRGB + ') 100%)';
+                card.style.transform = 'translateX(8px)';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                glowEffect.style.opacity = '0';
+                accentBar.style.width = '0%';
+                numberBadge.style.background = 'rgba(255,255,255,0.05)';
+                numberBadge.style.transform = 'scale(1) rotate(0deg)';
+                titleText.style.color = 'rgb(0, 215, 182)';
+                bottomAccent.style.background = 'transparent';
+                card.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Any Ideas - F1 Project</title>
+    <style>
+        /* Formula 1 Official Fonts */
+        
+        /* Regular weight (400) */
+        @font-face {
+            font-family: 'Formula1';
+            src: url('fonts/normal_400.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Bold weight (700) */
+        @font-face {
+            font-family: 'Formula1';
+            src: url('fonts/normal_700.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Black/Heavy weight (900) - Wide variant */
+        @font-face {
+            font-family: 'Formula1';
+            src: url('fonts/normal_900_wide.woff2') format('woff2');
+            font-weight: 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Wide variant (400 weight) */
+        @font-face {
+            font-family: 'Formula1-Wide';
+            src: url('fonts/normal_400_wide.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Digits variant for numbers */
+        @font-face {
+            font-family: 'Formula1-Digits';
+            src: url('fonts/normal_400_digits.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Italic */
+        @font-face {
+            font-family: 'Formula1';
+            src: url('fonts/italic.woff2') format('woff2');
+            font-weight: 400;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        /* Reset styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Formula1', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-weight: 400;
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #ED1131;
+            z-index: 1000;
+            padding: 0;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            height: 70px;
+        }
+        
+        .nav-logo {
+            font-family: 'Formula1-Wide', 'Formula1', sans-serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #ED1131;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-decoration: none;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0;
+            align-items: center;
+        }
+        
+        .nav-item {
+            position: relative;
+        }
+        
+        .nav-link {
+            font-family: 'Formula1', sans-serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+            display: block;
+            padding: 25px 25px;
+            color: #ffffff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: #ED1131;
+        }
+        
+        .nav-link.active {
+            color: #ED1131;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: #ED1131;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 70%;
+        }
+        
+        /* Dropdown Menu */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(20, 20, 20, 0.98);
+            min-width: 280px;
+            box-shadow: 0 8px 30px rgba(237, 17, 49, 0.3);
+            border: 1px solid #ED1131;
+            border-top: none;
+            z-index: 1;
+        }
+        
+        .nav-item:hover .dropdown-content {
+            display: block;
+        }
+        
+        .dropdown-content a {
+            font-family: 'Formula1', sans-serif;
+            font-weight: 700;
+            display: block;
+            padding: 15px 25px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+        
+        .dropdown-content a:hover {
+            background: rgba(237, 17, 49, 0.2);
+            color: #ED1131;
+            padding-left: 30px;
+        }
+        
+        /* Main Content */
+        main {
+            margin-top: 0;
+            padding-top: 100px;
+        }
+        
+        /* Section Styles */
+        .content-section {
+            padding: 80px 40px 80px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: 'Formula1-Wide', 'Formula1', sans-serif;
+            text-align: center;
+            font-size: 2.8em;
+            color: #ED1131;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(237, 17, 49, 0.5);
+        }
+        
+        .section-subtitle {
+            font-family: 'Formula1', sans-serif;
+            text-align: center;
+            font-size: 1.2em;
+            color: #00D7B6;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            font-weight: 400;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            background: linear-gradient(135deg, rgba(20, 20, 20, 0.8) 0%, rgba(40, 20, 25, 0.8) 100%);
+            border-radius: 16px;
+            padding: 60px;
+            margin-bottom: 80px;
+            border: 2px solid rgba(237, 17, 49, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ED1131, #00D7B6, #F47600);
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-title {
+            font-family: 'Formula1', sans-serif;
+            font-size: 2.2em;
+            color: #00D7B6;
+            margin-bottom: 30px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .welcome-text {
+            font-family: 'Formula1', sans-serif;
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #cccccc;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .image-placeholder {
+            background: rgba(237, 17, 49, 0.1);
+            border: 2px dashed #ED1131;
+            border-radius: 12px;
+            padding: 80px 40px;
+            text-align: center;
+            margin: 40px 0;
+            transition: all 0.3s ease;
+        }
+
+        .image-placeholder:hover {
+            background: rgba(237, 17, 49, 0.15);
+            border-color: #00D7B6;
+        }
+
+        .placeholder-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .placeholder-text {
+            font-family: 'Formula1', sans-serif;
+            color: #999;
+            font-size: 1.1em;
+        }
+
+        .placeholder-filename {
+            font-family: 'Formula1', sans-serif;
+            color: #ED1131;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, rgba(5, 5, 5, 0.9) 0%, rgba(26, 10, 15, 0.9) 100%);
+            border-top: 3px solid #ED1131;
+            padding: 30px 40px;
+            text-align: center;
+        }
+        
+        .footer-text {
+            font-family: 'Formula1', sans-serif;
+            color: #cccccc;
+            font-size: 0.95em;
+            letter-spacing: 1px;
+            font-weight: 400;
+        }
+        
+        .footer-highlight {
+            color: #00D7B6;
+            font-weight: 600;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 2em;
+                letter-spacing: 4px;
+            }
+
+            .welcome-section {
+                padding: 40px 30px;
+            }
+            
+            .nav-logo {
+                letter-spacing: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">ANY IDEAS</a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link active">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="process.html" class="nav-link">Our Process</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Findings</a>
+                    <div class="dropdown-content">
+                        <a href="findings1.html">Tyre Compound Performance Analysis</a>
+                        <a href="findings2.html">Predictive Modeling of Pit Stop Windows</a>
+                        <a href="findings3.html">Weather Impact on Race Performance</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="data-sources.html" class="nav-link">Data Sources</a>
+                </li>
+                <li class="nav-item">
+                    <a href="team.html" class="nav-link">Our Team</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Welcome Section -->
+        <section class="content-section">
+            <div class="welcome-section">
+                <div class="welcome-content">
+                    <h2 class="welcome-title">What Influences F1 Race Performance?</h2>
+                    
+                    <div style="text-align: center; margin: 40px 0;">
+                        <img src="images/What affects F1 performance.png" alt="What affects F1 race performance" style="max-width: 100%; height: auto; border-radius: 12px; border: 2px solid #ED1131;">
+                    </div>
+
+                    <p class="welcome-text">
+                        Welcome to our Formula 1 research project examining the factors influencing F1 performance, including tyre degradation, weather impact, and pit stop windows.
+                    </p>
+                    
+                    <p class="welcome-text">
+                        Using OpenF1 as our data source and analysing comprehensive metrics from the 2025 season, we provide evidence-based insights into the factors that shape race performance. We examine how tire degradation differs across track temperatures, compounds, and teams; investigate how weather conditions including temperature and rainfall affect lap times; and develop models to predict optimal pit stop windows.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <p class="footer-text">
+                Any Ideas - F1 Analysis © 2025 | 
+                <span class="footer-highlight">Powered by OpenF1 API</span>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

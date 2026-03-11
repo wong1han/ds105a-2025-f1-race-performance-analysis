@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tyre Degradation Analysis - Any Ideas F1 Project</title>
+    <style>
+        /* Formula 1 Official Fonts */
+        
+        /* Regular weight (400) */
+        @font-face {
+            font-family: 'Formula1';
+            src: url('fonts/normal_400.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Bold weight (700) */
+        @font-face {
+            font-family: 'Formula1';
+            src: url('fonts/normal_700.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Black/Heavy weight (900) - Wide variant */
+        @font-face {
+            font-family: 'Formula1';
+            src: url('fonts/normal_900_wide.woff2') format('woff2');
+            font-weight: 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Wide variant (400 weight) */
+        @font-face {
+            font-family: 'Formula1-Wide';
+            src: url('fonts/normal_400_wide.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Digits variant for numbers */
+        @font-face {
+            font-family: 'Formula1-Digits';
+            src: url('fonts/normal_400_digits.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Italic */
+        @font-face {
+            font-family: 'Formula1';
+            src: url('fonts/italic.woff2') format('woff2');
+            font-weight: 400;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Formula1', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-weight: 400;
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #ED1131;
+            z-index: 1000;
+            padding: 0;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            height: 70px;
+        }
+        
+        .nav-logo {
+            font-family: 'Formula1-Wide', 'Formula1', sans-serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #ED1131;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-decoration: none;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0;
+            align-items: center;
+        }
+        
+        .nav-item {
+            position: relative;
+        }
+        
+        .nav-link {
+            font-family: 'Formula1', sans-serif;
+            font-weight: 700;
+            display: block;
+            padding: 25px 25px;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: #ED1131;
+        }
+        
+        .nav-link.active {
+            color: #ED1131;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: #ED1131;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 70%;
+        }
+        
+        /* Dropdown Menu */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(20, 20, 20, 0.98);
+            min-width: 280px;
+            box-shadow: 0 8px 30px rgba(237, 17, 49, 0.3);
+            border: 1px solid #ED1131;
+            border-top: none;
+            z-index: 1;
+        }
+        
+        .nav-item:hover .dropdown-content {
+            display: block;
+        }
+        
+        .dropdown-content a {
+            font-family: 'Formula1', sans-serif;
+            font-weight: 700;
+            display: block;
+            padding: 15px 25px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+        
+        .dropdown-content a:hover {
+            background: rgba(237, 17, 49, 0.2);
+            color: #ED1131;
+            padding-left: 30px;
+        }
+        
+        /* Main Content */
+        main {
+            margin-top: 0;
+            padding-top: 100px;
+        }
+        
+        /* Section Styles */
+        .content-section {
+            padding: 80px 40px 60px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: 'Formula1-Wide', 'Formula1', sans-serif;
+            text-align: center;
+            font-size: 2.8em;
+            color: #ED1131;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(237, 17, 49, 0.5);
+        }
+        
+        .section-subtitle {
+            font-family: 'Formula1', sans-serif;
+            text-align: center;
+            font-size: 1.2em;
+            color: #00D7B6;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            font-weight: 400;
+        }
+
+        /* Research Question Box */
+        .research-question {
+            background: linear-gradient(135deg, rgba(237, 17, 49, 0.1) 0%, rgba(0, 215, 182, 0.1) 100%);
+            border: 2px solid #ED1131;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .research-question::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ED1131, #00D7B6);
+        }
+
+        .research-question h3 {
+            font-family: 'Formula1', sans-serif;
+            color: #00D7B6;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .research-question p {
+            font-family: 'Formula1', sans-serif;
+            color: #cccccc;
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .scope-text {
+            color: #F47600;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        /* Introduction Section */
+        .intro-section {
+            background: rgba(20, 20, 20, 0.6);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 60px;
+            border-left: 4px solid #00D7B6;
+        }
+
+        .intro-section h3 {
+            font-family: 'Formula1', sans-serif;
+            color: #00D7B6;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .intro-section p {
+            font-family: 'Formula1', sans-serif;
+            color: #cccccc;
+            font-size: 1.05em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        /* Methodology Section */
+        .methodology-section {
+            background: rgba(20, 20, 20, 0.6);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 60px;
+            border-left: 4px solid #F47600;
+        }
+
+        .methodology-section h3 {
+            font-family: 'Formula1', sans-serif;
+            color: #F47600;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .methodology-section p {
+            font-family: 'Formula1', sans-serif;
+            color: #cccccc;
+            font-size: 1.05em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        /* Visualization Container - Alternating Layout */
+        .viz-container {
+            margin-bottom: 80px;
+        }
+
+        .viz-row {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .viz-row.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .viz-image {
+            flex: 1;
+            background: rgba(20, 20, 20, 0.6);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid rgba(237, 17, 49, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .viz-image:hover {
+            border-color: #ED1131;
+            box-shadow: 0 10px 40px rgba(237, 17, 49, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .viz-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .viz-text {
+            flex: 1;
+        }
+
+        .viz-title {
+            font-family: 'Formula1', sans-serif;
+            color: #ED1131;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .viz-takeaway {
+            font-family: 'Formula1', sans-serif;
+            color: #00D7B6;
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(0, 215, 182, 0.1);
+            border-left: 4px solid #00D7B6;
+            border-radius: 8px;
+        }
+
+        .viz-description {
+            font-family: 'Formula1', sans-serif;
+            color: #cccccc;
+            font-size: 1.05em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        /* Reference Section */
+        .reference-section {
+            background: rgba(20, 20, 20, 0.4);
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 60px;
+            border-top: 2px solid #ED1131;
+        }
+
+        .reference-section h3 {
+            font-family: 'Formula1', sans-serif;
+            color: #ED1131;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .reference-section p {
+            font-family: 'Formula1', sans-serif;
+            color: #999;
+            font-size: 0.95em;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, rgba(5, 5, 5, 0.9) 0%, rgba(26, 10, 15, 0.9) 100%);
+            border-top: 3px solid #ED1131;
+            padding: 30px 40px;
+            text-align: center;
+        }
+        
+        .footer-text {
+            font-family: 'Formula1', sans-serif;
+            color: #cccccc;
+            font-size: 0.95em;
+            letter-spacing: 1px;
+            font-weight: 400;
+        }
+        
+        .footer-highlight {
+            color: #00D7B6;
+            font-weight: 600;
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 2em;
+                letter-spacing: 4px;
+            }
+
+            .viz-row,
+            .viz-row.reverse {
+                flex-direction: column;
+            }
+
+            .research-question,
+            .intro-section,
+            .methodology-section {
+                padding: 30px;
+            }
+            
+            .nav-logo {
+                letter-spacing: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">ANY IDEAS</a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="process.html" class="nav-link">Our Process</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">Findings</a>
+                    <div class="dropdown-content">
+                        <a href="findings1.html">Tyre Compound Performance Analysis</a>
+                        <a href="findings2.html">Predictive Modeling of Pit Stop Windows</a>
+                        <a href="findings3.html">Weather Impact on Race Performance</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="data-sources.html" class="nav-link">Data Sources</a>
+                </li>
+                <li class="nav-item">
+                    <a href="team.html" class="nav-link">Our Team</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <section class="content-section">
+            <h2 class="section-title">Tyre Degradation Analysis</h2>
+            <p class="section-subtitle">Factors Influencing Tyre Performance in Formula 1</p>
+            
+            <!-- Research Question -->
+            <div class="research-question">
+                <h3>Research Question:</h3>
+                <p><strong>What factors influence tyre degradation rates in Formula 1?</strong></p>
+                <p class="scope-text">Scope: Analysis focuses on the effects of tyre compound type, track temperature, and team performance</p>
+            </div>
+
+            <!-- Introduction -->
+            <div class="intro-section">
+                <h3>Introduction</h3>
+                <p>
+                    Tyre degradation—the progressive loss of tyre performance over a stint—is one of the most critical performance variables in modern Formula 1 racing, directly influencing race strategy, pit stop timing, and ultimately, race outcomes.
+                </p>
+                <p>
+                    Unlike road car tyres designed for longevity over thousands of kilometres, F1 tyres are engineered for short bursts of maximum performance, typically lasting only 60-120 kilometres before requiring replacement (Raceteq, 2024). This analysis examines three key factors that influence degradation rates:
+                </p>
+                <div style="text-align: center; margin: 40px 0;">
+                    <img src="images/tyre degradation factors.png" alt="tyre degradation factor" style="max-width: 100%; height: auto; border-radius: 12px; border: 2px solid #ED1131;">
+                </div>
+            </div>
+
+            <!-- Methodology -->
+            <div class="methodology-section">
+                <h3>Methodology</h3>
+                <p>
+                    <strong>23,506</strong> degradation rates data were analysed across the whole 2025 F1 season (24 grand prix races including practice sessions, Qualifying sessions (Q1-Q2-Q3), Race/Grand Prix).
+                </p>
+                <p>
+                    This research used <strong>Theil-Sen regression</strong> to estimate tyre degradation rates (seconds lost per lap of tyre age). Fuel burn effects were corrected by adding back the time advantage from reduced weight (0.03 sec/kg), normalizing all laps to a 110kg baseline.
+                </p>
+                <p>
+                    Within-stint normalization isolated pure tyre degradation by measuring performance loss relative to each stint's fastest lap. Only stints with ≥8 laps were analysed in order to get reliable linear regression, and degradation rates were calculated after removing first and last laps to exclude pit-affected outliers.
+                </p>
+            </div>
+
+            <!-- Visualizations Section -->
+            <div class="viz-container">
+                <h3 style="font-family: 'Formula1', sans-serif; text-align: center; font-size: 2em; color: #00D7B6; margin-bottom: 60px; font-weight: 700; letter-spacing: 2px;">KEY FINDINGS</h3>
+
+                <!-- Visualization 1: Track Temperature vs Degradation -->
+                <div class="viz-row">
+                    <div class="viz-image">
+                        <img src="visualisations_tyre_degradation/Track_temp.png" alt="tyre_degradation&track_temp" style="width: 100%; height: auto; display: block;">
+                    </div>
+                    <div class="viz-text">
+                        <h4 class="viz-title">1. Track Temperature vs Degradation</h4>
+                        <div class="viz-takeaway">
+                            Higher track temperatures correlate with increased tyre degradation, though the effect is modest
+                        </div>
+                        <p class="viz-description">
+                            Track temperature shows a weak but statistically significant positive correlation with tyre degradation (r=0.200, p= 1.30 × 10⁻¹⁷⁰, n= 18,989). Each 1°C increase in track temperature corresponds to approximately 0.00151 sec/lap additional degradation.
+                        </p>
+                        <p class="viz-description">
+                            However, temperature explains only 4% of the total variance in degradation, indicating that other factors—such as compound selection, circuit characteristics, and team-specific management—may also play important roles in determining tyre performance decline.
+                        </p>
+                        <p class="viz-description">
+                            The relationship between track temperature and tyre degradation in Formula 1 is compound-specific and unstable. Soft tyres show little systematic dependence on temperature, medium tyres exhibit a clear non-linear threshold behaviour, and Hard tyres display the strongest and most consistent positive association. This suggests that temperature alone cannot explain degradation dynamics and likely interacts with compound-specific or context-dependent factors not captured in the model.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Visualization 2: Tyre Degradation by Compound -->
+                <div class="viz-row">
+                    <div class="viz-image">
+                        <img src="visualisations_tyre_degradation/compound_distribution.png" alt="compound_distribution" style="width: 100%; height: auto; display: block;">
+                    </div>
+                    <div class="viz-text">
+                        <h4 class="viz-title">2. Degradation by Compounds (Violin Plot)</h4>
+                        <div class="viz-takeaway">
+                            Soft tyres degrade nearly twice as fast as hard tyres
+                        </div>
+                        <p class="viz-description">
+                            The analysis demonstrates that soft tyres degrade at a mean rate of 0.09 sec/lap compared to 0.05 sec/lap for hard tyres, with medium tyres showing intermediate performance at 0.08 sec/lap.
+                        </p>
+                        <p class="viz-description">
+                            Soft tyres exhibit the widest distribution, indicating high variability in degradation across different conditions, while hard tyres display the most concentrated and predictable degradation patterns clustered around 0.04-0.06 sec/lap.
+                        </p>
+                        <p class="viz-description">
+                            The extended upper tails across all compounds (reaching 0.33-0.40 sec/lap) reveal that extreme degradation scenarios occur for all tyre types, though with different frequencies. This suggests that while compound choice has a strong baseline effect, certain track or condition combinations can produce exceptionally high degradation regardless of compound.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Visualization 3: Team Performance -->
+                <div class="viz-row reverse">
+                    <div class="viz-image">
+                        <img src="visualisations_tyre_degradation/team_combined_analysis.png" alt="team_performance" style="width: 100%; height: auto; display: block;">
+                    </div>
+                    <div class="viz-text">
+                        <h4 class="viz-title">3. Team Performance Ranking</h4>
+                        <div class="viz-takeaway">
+                            Modest differences in tyre management across teams with Aston Martin leading
+                        </div>
+                        <p class="viz-description">
+                            The 2025 F1 season data reveals Aston Martin with the lowest average degradation rate at 0.056 sec/lap across all compounds, though with relatively high variability (CV=1.22). Ferrari demonstates the most consistent tyre management (CV=0.90) despite a slightly higher average degradation of 0.076 sec/lap.
+                        </p>
+                        <p class="viz-description">
+                            Compound-specific analysis shows Mercedes performs best on hard tyres (0.032 sec/lap), while Ferrari struggles significantly with soft compounds (0.122 sec/lap), the highest degradation rate observed.
+                        </p>
+                        <p class="viz-description">
+                            The heatmap indicates that most teams manage hard tyres more effectively than soft compounds, with degradation rates generally increasing from hard to soft across the grid. Overall, the differences between top and bottom performers are relatively small, with the full range spanning approximately 0.03 sec/lap, suggesting tyre management capabilities are fairly competitive across the field.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Visualization 4: Circuit Difficulty -->
+                <div class="viz-row">
+                    <div class="viz-image">
+                        <img src="visualisations_tyre_degradation/circuit_difficulty.png" alt="Circuit Difficulty Ranking" style="width: 100%; height: auto; display: block;">
+                    </div>
+                    <div class="viz-text">
+                        <h4 class="viz-title">4. Circuit Difficulty Ranking</h4>
+                        <div class="viz-takeaway">
+                            Bahrain emerges as the most demanding circuit with highest average tyre degradation
+                        </div>
+                        <p class="viz-description">
+                            The analysis reveals significant variation in tyre degradation across circuits, with Bahrain leading at 0.100 sec/lap, followed closely by Belgium (0.096 sec/lap) and China (0.094 sec/lap). In contrast, Saudi Arabia shows the lowest degradation at 0.050 sec/lap, alongside Hungary, Singapore, and the United States (all at 0.054-0.056 sec/lap).
+                        </p>
+                        <p class="viz-description">
+                            The error bars indicate track-to-track variability within each circuit's sessions. Bahrain's particularly wide error bars suggest high variability, likely due to extreme temperature fluctuations between day and night sessions, making it unpredictable for tyre management.
+                        </p>
+                        <p class="viz-description">
+                            Middle-Eastern circuits (Bahrain, Qatar, UAE, Saudi Arabia) show contrasting patterns - while Bahrain is extremely demanding, Saudi Arabia is among the easiest, suggesting track layout and surface characteristics might matter more than regional climate alone.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reference Section -->
+            <div class="reference-section">
+                <h3>References</h3>
+                <p style="margin-bottom: 12px;">
+                    F1pace by F1bythenumbers. (2024, May 2). 2024 F1 Season: tyre degradation discussion (rounds 1 - 5). https://f1pace.com/p/2024-f1-season-tyre-degradation-discussion-rounds-1-5/
+                </p>
+                <p style="margin-bottom: 12px;">
+                    Jenkins, D. G., & Quintana-Ascencio, P. F. (2020). A solution to minimum sample size for regressions. <em>PLoS ONE</em>, <em>15</em>(2), e0229345. https://doi.org/10.1371/journal.pone.0229345
+                </p>
+                <p style="margin-bottom: 12px;">
+                    Raceteq. (2024, August 23). The science behind tyre degradation in Formula 1. https://www.raceteq.com/articles/2024/08/the-science-behind-tyre-degradation-in-formula-1
+                </p>
+                <p style="margin-bottom: 12px;">
+                    Reddit. (2024). How to separate tyre degredation and fuel loss effect in laptimes? r/F1Technical. https://www.reddit.com/r/F1Technical/comments/1iu69z4/how_to_separate_tyre_degredation_and_fuel_loss/
+                </p>
+                <p style="margin-bottom: 12px;">
+                    Tracing Insights. (2022, August 4). Ferrari Disaster Class: Is Hard compound ever going to work? A deep-analysis of tyre degradation. https://tracinginsights.substack.com/p/ferrari-disaster-class-is-hard-compound
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <p class="footer-text">
+                Any Ideas - F1 Analysis © 2025 | 
+                <span class="footer-highlight">Powered by OpenF1 API</span>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
